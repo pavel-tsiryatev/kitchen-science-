@@ -13,7 +13,7 @@
   import NotesCard from '../components/NotesCard.svelte';
   import GlutenFigure from '../components/GlutenFigure.svelte';
   import Figure from '../components/Figure.svelte';
-  import DishArt from '../components/DishArt.svelte';
+  import RecipePhoto from '../components/RecipePhoto.svelte';
   import CookedCard from '../components/CookedCard.svelte';
   import { dishArt } from '../dishArt.js';
   import { recipeText } from '../recipeText.js';
@@ -85,10 +85,10 @@
 </div>
 
 <header class="art-head">
-  {#if photoFor(a.id)}
+  {#if dishArt(a)}
+    <RecipePhoto article={a} banner />
+  {:else if photoFor(a.id)}
     <img class="article-photo" src={photoFor(a.id)} alt="" />
-  {:else if dishArt(a)}
-    <DishArt kind={dishArt(a)} />
   {/if}
   <div class="kicker">{sec.title} · {readMin(a)} мин</div>
   <h2>{a.title}</h2>

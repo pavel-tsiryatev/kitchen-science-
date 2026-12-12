@@ -1,4 +1,5 @@
 <script>
+  import RecipePhoto from '../components/RecipePhoto.svelte';
   /** «Что приготовить из того, что есть»: отмечаете продукты — получаете блюда */
   import { ARTICLES, PRODUCTS } from '../data/index.js';
   import { state as app, saveState } from '../store.svelte.js';
@@ -52,6 +53,7 @@
   {#if !ready.length}<p class="sub">Пока ни одного блюда целиком — посмотрите ниже, чего не хватает.</p>{/if}
   {#each ready as r (r.article.id)}
     <button class="card fr-card" onclick={() => navigate('article', r.article.id)}>
+      <RecipePhoto article={r.article} />
       <b>{r.article.title.split(':')[0]}</b><span class="fr-ok">Всё есть</span>
     </button>
   {/each}
@@ -59,8 +61,16 @@
     <h3 class="fr-h">Не хватает немногого</h3>
     {#each almost as r (r.article.id)}
       <button class="card fr-card" onclick={() => navigate('article', r.article.id)}>
-        <b>{r.article.title.split(':')[0]}</b><span class="fr-miss">Не хватает: {r.missing.join(', ')}</span>
+        <RecipePhoto article={r.article} />
+      <b>{r.article.title.split(':')[0]}</b><span class="fr-miss">Не хватает: {r.missing.join(', ')}</span>
       </button>
     {/each}
   {/if}
 {/if}
+
+<style>
+  .fr-card { display:grid; grid-template-columns:68px 1fr; gap:4px 12px; align-items:center }
+  .fr-card :global(.dish-art) { grid-row:1/3; width:68px }
+  .fr-card b { align-self:end }
+  .fr-card span { align-self:start }
+</style>

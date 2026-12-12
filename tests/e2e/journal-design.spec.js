@@ -55,3 +55,19 @@ test('на узком экране видны все пять разделов �
     await expect(item).toBeInViewport({ ratio: 1 });
   }
 });
+
+test('обложка рецепта загружается и раскрывается без сети', async ({ page, context }) => {
+  await open(page);
+  await nav(page, 'catalog');
+  await page.fill('#catSearchInput', 'жареная картошка');
+  const first = page.locator('.card-clickable').first();
+  await expect.poll(() => first.locator('.dish-art img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await first.click();
+  const cover = page.locator('.art-head .dish-art');
+  await expect.poll(() => cover.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await context.setOffline(true);
+  await cover.click();
+  await expect(cover).toHaveAttribute('aria-expanded', 'true');
+  await cover.click();
+  await expect(cover).toHaveAttribute('aria-expanded', 'false');
+});

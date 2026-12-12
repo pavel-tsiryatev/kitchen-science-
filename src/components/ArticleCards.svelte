@@ -1,6 +1,6 @@
 <script>
   import { photoFor } from '../features.js';
-  import DishArt from './DishArt.svelte';
+  import RecipePhoto from './RecipePhoto.svelte';
   import { dishArt } from '../dishArt.js';
   import { dishNutrition } from '../nutrition.js';
   import { SECTIONS } from '../data/index.js';
@@ -40,7 +40,11 @@
     {@const sec = SECTIONS.find(s => s.id === a.sec)}
     {@const ex = extract(a)}
     <div class="card card-ed card-clickable" role="button" tabindex="0" onclick={() => navigate('article', a.id)} onkeydown={e => onKey(e, a.id)}>
-      {#if photoFor(a.id)}<img class="story-thumb" src={photoFor(a.id)} alt="" loading="lazy" />{:else if dishArt(a)}<DishArt kind={dishArt(a)} size="tile" />{:else}<div class="tile {tileOf(a.sec)}"><Icon name={glyphOf(a.sec)} size={22} /></div>{/if}
+      {#if dishArt(a)}
+        <RecipePhoto article={a} />
+      {:else if photoFor(a.id)}
+        <img class="story-thumb" src={photoFor(a.id)} alt="" loading="lazy" />
+      {:else}<div class="tile {tileOf(a.sec)}"><Icon name={glyphOf(a.sec)} size={22} /></div>{/if}
       <div style="min-width:0"><div class="ed-t"><Marked text={a.title} {stems} /></div><div class="ed-d"><Marked text={a.idea} {stems} /></div>
       {#if stems.length && ingredientHits(a, stems).length}<div class="ed-s ed-ingr">В составе: <Marked text={ingredientHits(a, stems).join(', ')} {stems} /></div>
       {:else if ex}<div class="ed-s">«<Marked text={ex} {stems} />»</div>{/if}
