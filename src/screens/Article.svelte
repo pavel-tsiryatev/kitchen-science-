@@ -11,7 +11,6 @@
   import TermSheet from '../components/TermSheet.svelte';
   import IngredientsCard from '../components/IngredientsCard.svelte';
   import NotesCard from '../components/NotesCard.svelte';
-  import GlutenFigure from '../components/GlutenFigure.svelte';
   import Figure from '../components/Figure.svelte';
   import RecipePhoto from '../components/RecipePhoto.svelte';
   import CookedCard from '../components/CookedCard.svelte';
@@ -106,7 +105,6 @@
     <h4>{i + 1}. {title}</h4>
     {#each linked[key] as parts}<p class="art-p">{#each parts as part}{#if part.term}<button class="term" onclick={() => openTerm = part.term}>{part.text}</button>{:else}{part.text}{/if}{/each}</p>{/each}
   </div>
-  {#if a.id === 'a1' && key === 'what'}<GlutenFigure />{/if}
   {#each (a.figures || []).filter(id => FIGURES.find(f => f.id === id)?.after === key) as fid (fid)}<Figure id={fid} />{/each}
 {/each}
 
