@@ -33,16 +33,19 @@
   function toggleDiet(id) { app.diet = app.diet.includes(id) ? app.diet.filter(x => x !== id) : [...app.diet, id]; saveState(); }
 </script>
 
-<h1 class="screen-title">Библиотека</h1><p class="sub">Знания, которые делают вкуснее</p>
-<div class="ref-entries">
-  <button class="link gl-entry" onclick={() => navigate('glossary')}>Глоссарий: {GLOSSARY.length} терминов простыми словами →</button>
-  <button class="link gl-entry" onclick={() => navigate('tables')}>Таблицы: температуры, варка, жарка, сроки, меры и веса, замены →</button>
-  <button class="link gl-entry" onclick={openHaute}>★ Высокая кухня: {groupCount('haute')} знаменитых блюд шефов →</button>
+<div class="library-heading">
+  <h1 class="screen-title">Библиотека</h1>
+  <span class="mono-s">{ARTICLES.length} статей</span>
 </div>
 <input type="search" id="catSearchInput" class="search-box"
-  placeholder="Поиск по {ARTICLES.length} статьям, продуктам и терминам..." aria-label="Поиск по {ARTICLES.length} статьям, продуктам и терминам..."
+  placeholder="Статьи, продукты и термины" aria-label="Поиск по {ARTICLES.length} статьям, продуктам и терминам..."
   bind:value={app.searchQuery}>
 
+<div class="ref-entries">
+  <button class="link gl-entry" aria-label=" navigate('glossary')}>Глоссарий: {GLOSSARY.length} терминов простыми словами" onclick={() => navigate('glossary')}>Глоссарий</button>
+  <button class="link gl-entry" aria-label=" navigate('tables')}>Таблицы: температуры, варка, жарка, сроки, меры и веса, замены" onclick={() => navigate('tables')}>Таблицы</button>
+  <button class="link gl-entry" aria-label="★ Высокая кухня: {groupCount('haute')} знаменитых блюд шефов" onclick={openHaute}>★ Высокая кухня</button>
+</div>
 <div class="pill-bar">
   <button class="pill" class:active={app.secFilter === 'ALL'} onclick={() => setSec('ALL')}>Все ({ARTICLES.length})</button>
   <button class="pill" class:active={app.secFilter === 'UNREAD'} onclick={() => setSec('UNREAD')}>Непрочитанные</button>

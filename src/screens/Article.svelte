@@ -1,4 +1,5 @@
 <script>
+  import { photoFor } from '../features.js';
   import { ARTICLES, SECTIONS } from '../data/index.js';
   import { state as app, saveState, cycleFontScale } from '../store.svelte.js'; // не «state»: имя конфликтует с руной $state
   import { navigate } from '../router.js';
@@ -10,6 +11,7 @@
   import TermSheet from '../components/TermSheet.svelte';
   import IngredientsCard from '../components/IngredientsCard.svelte';
   import NotesCard from '../components/NotesCard.svelte';
+  import GlutenFigure from '../components/GlutenFigure.svelte';
   import Figure from '../components/Figure.svelte';
   import DishArt from '../components/DishArt.svelte';
   import CookedCard from '../components/CookedCard.svelte';
@@ -66,7 +68,7 @@
   $effect(() => { a.id; openTerm = null; }); // при переходе на другую статью карточка закрывается
 </script>
 
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+<div class="reading-actions">
   <button class="btn outline" style="padding:8px 12px;" onclick={() => navigate('catalog', a.sec)}><Icon name="back" size={20} /><span>{sec.title.split(' ')[0].replace(/,$/, '')}</span></button>
   <div style="display:flex;gap:6px;">
     <button class="btn outline font-btn" style="padding:8px 12px;" onclick={() => toast('Размер текста: ' + cycleFontScale())} aria-label="Размер текста">Аа</button>
@@ -82,7 +84,13 @@
   </div>
 </div>
 
-<header class="art-head">{#if dishArt(a)}<DishArt kind={dishArt(a)} />{/if}<div class="kicker">{sec.title} · {readMin(a)} мин</div>
+<header class="art-head">
+  {#if photoFor(a.id)}
+    <img class="article-photo" src={photoFor(a.id)} alt="" />
+  {:else if dishArt(a)}
+    <DishArt kind={dishArt(a)} />
+  {/if}
+  <div class="kicker">{sec.title} · {readMin(a)} мин</div>
   <h2>{a.title}</h2>
   {#if a.evidence !== 'unverified'}
     <div class="evidence ev-{a.evidence}" title={EVIDENCE_LABEL[a.evidence]}><Icon name="check" size={14} />Источники проверены · уровень доказательности: {EVIDENCE_LABEL[a.evidence].split(':')[0].toLowerCase()}</div>
@@ -98,6 +106,7 @@
     <h4>{i + 1}. {title}</h4>
     {#each linked[key] as parts}<p class="art-p">{#each parts as part}{#if part.term}<button class="term" onclick={() => openTerm = part.term}>{part.text}</button>{:else}{part.text}{/if}{/each}</p>{/each}
   </div>
+  {#if a.id === 'a1' && key === 'what'}<GlutenFigure />{/if}
   {#each (a.figures || []).filter(id => FIGURES.find(f => f.id === id)?.after === key) as fid (fid)}<Figure id={fid} />{/each}
 {/each}
 
