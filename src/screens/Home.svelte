@@ -88,6 +88,7 @@
 {/if}
 <div class="eyebrow"><h3>Твоя лаборатория</h3></div>
 <div class="list">
+  <button class="row" onclick={() => navigate('simulators')}><Icon name="sliders" size={22} /><span><b>Симуляторы</b><small>Меняйте условия и сравнивайте опыты</small></span><span class="go"><Icon name="chev" size={18} /></span></button>
   <button class="row" onclick={() => navigate('atlas')}><Icon name="atom" size={22} /><span><b>Атлас процессов</b><small>Как меняются продукты при приготовлении</small></span><span class="go"><Icon name="chev" size={18} /></span></button>
   {#each ROWS as [i, t, d, k]}
     <button class="row" onclick={() => labGo(k)}><Icon name={i} size={22} /><span><b>{t}</b><small>{d}</small></span><span class="go"><Icon name="chev" size={18} /></span></button>

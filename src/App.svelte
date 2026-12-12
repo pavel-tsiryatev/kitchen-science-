@@ -5,6 +5,7 @@
   import Home from './screens/Home.svelte';
   import Catalog from './screens/Catalog.svelte';
   import Article from './screens/Article.svelte';
+  import Simulators from './screens/Simulators.svelte';
   import Atlas from './screens/Atlas.svelte';
   import Tools from './screens/Tools.svelte';
   import Lab from './screens/Lab.svelte';
@@ -32,7 +33,7 @@
   ];
   // Статья подсвечивает «Библиотеку», журнал и тесты — «Лабораторию»
   const shopLeft = $derived(state.shopping.filter(x => !x.done).length);
-  const activeNav = $derived({ article: 'catalog', glossary: 'catalog', tables: 'catalog', cook: 'catalog', collection: 'home', fridge: 'home', menu: 'home', lab: 'tools', atlas: 'tools', myrecipe: 'favorites', myedit: 'favorites' }[state.tab] || state.tab);
+  const activeNav = $derived({ article: 'catalog', glossary: 'catalog', tables: 'catalog', cook: 'catalog', collection: 'home', fridge: 'home', menu: 'home', lab: 'tools', atlas: 'tools', simulators: 'tools', myrecipe: 'favorites', myedit: 'favorites' }[state.tab] || state.tab);
 
   function brandKey(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('home'); } }
 </script>
@@ -52,6 +53,7 @@
   {#if state.tab === 'home'}<Home />
   {:else if state.tab === 'catalog'}<Catalog />
   {:else if state.tab === 'article'}<Article />
+  {:else if state.tab === 'simulators'}<Simulators />
   {:else if state.tab === 'atlas'}<Atlas />
   {:else if state.tab === 'tools'}<Tools />
   {:else if state.tab === 'lab'}<Lab />
