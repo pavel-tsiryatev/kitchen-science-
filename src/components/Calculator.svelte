@@ -27,17 +27,17 @@
   function del(list, i) { list.splice(i, 1); saveState(); }
 </script>
 
-<div class="card"><div style="display:flex;gap:8px;margin-bottom:14px;">
+<div class="card calculator"><div class="calc-tabs">
   <button class="btn {state.calcMode === 'portions' ? '' : 'outline'} full" onclick={() => state.calcMode = 'portions'}>Пересчёт порций</button>
   <button class="btn {state.calcMode === 'baker' ? '' : 'outline'} full" onclick={() => state.calcMode = 'baker'}>Проценты пекаря</button>
 </div>
 {#if state.calcMode === 'portions'}
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px;">
+  <div class="portion-pair">
     <div><label for="calcBase" style="font-size:0.78rem;color:var(--text-muted)">Исходных порций</label><input id="calcBase" type="number" inputmode="decimal" step="any" min="0" class="field" aria-label="Исходных порций" value={state.basePortions} oninput={e => edit(state, 'basePortions', e.currentTarget.value)}></div>
     <div><label for="calcTarget" style="font-size:0.78rem;color:var(--text-muted)">Нужно порций (<span id="calcRatio">{Number.isFinite(ratio) ? '×' + fmt(ratio, 2) : '×—'}</span>)</label><input id="calcTarget" type="number" inputmode="decimal" step="any" min="0" class="field" aria-label="Нужно порций" value={state.targetPortions} oninput={e => edit(state, 'targetPortions', e.currentTarget.value)}></div>
   </div>
   <div class="err" id="calcMsg" role="alert">{Number.isFinite(ratio) ? '' : 'Введите число порций больше 0 (не более 1 000 000).'}</div>
-  <h4 style="margin:0 0 8px 0;">Ингредиенты (исходное → пересчёт)</h4>
+  <h4 style="margin:0 0 8px 0;">Ингредиенты</h4>
   {#each state.recipeItems as it, i}
     <div class="input-row">
       <input class="field" maxlength="80" aria-label="Название ингредиента" value={it.name} oninput={e => edit(it, 'name', e.currentTarget.value)}>
@@ -47,7 +47,7 @@
       </select>
       <button class="icon-btn" aria-label="Удалить ингредиент" onclick={() => del(state.recipeItems, i)}>✕</button>
     </div>
-    <div class="calc-out" style="font-size:0.82rem;color:var(--secondary);font-weight:700;margin:-4px 0 10px 4px;">→ <strong id="pr{i}">{portionOut(it)}</strong></div>
+    <div class="calc-out scaled">После пересчёта <strong id="pr{i}">{portionOut(it)}</strong></div>
   {/each}
   <button class="btn outline full" onclick={() => add('r')}>+ Добавить ингредиент</button>
   <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0;">Пересчёт линейный. Соль, разрыхлитель, специи, размер формы и время выпечки при сильном изменении масштаба меняются не строго пропорционально: время зависит скорее от толщины, чем от массы. Корректируйте по вкусу и готовности.</p>

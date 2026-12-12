@@ -9,4 +9,5 @@
 </script>
 
 <h1 class="screen-title">{c.title}</h1><p class="sub">{c.desc}</p>
+<div class="reading-total">Прочитано {list.filter(a => app.readIds.includes(a.id)).length} из {list.length}</div>
 <ArticleCards {list} />

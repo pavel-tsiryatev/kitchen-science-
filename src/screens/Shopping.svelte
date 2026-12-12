@@ -31,8 +31,11 @@
 <h1 class="screen-title">Список покупок</h1>
 <p class="sub">{app.shopping.length ? `${todo.length} из ${app.shopping.length} осталось купить` : 'Добавляйте ингредиенты из рецептов кнопкой «В список покупок»'}</p>
 
+{#if app.shopping.length}
+  <progress class="shop-progress" aria-label="Куплено" value={done.length} max={app.shopping.length}></progress>
+{/if}
 <form class="shop-add" onsubmit={add}>
-  <input class="search-box" bind:value={newItem} placeholder="Добавить продукт вручную" aria-label="Добавить продукт вручную" maxlength="120">
+  <input class="search-box" bind:value={newItem} placeholder="Новый продукт" aria-label="Добавить продукт вручную" maxlength="120">
   <button class="btn" type="submit" aria-label="Добавить"><Icon name="plus" size={18} /></button>
 </form>
 
@@ -48,7 +51,7 @@
   <div class="shop-actions">
     <button class="btn" onclick={share}>Поделиться списком</button>
     {#if done.length}<button class="btn outline" onclick={clearDone}>Убрать купленное</button>{/if}
-    <button class="btn outline" onclick={clearAll}>Очистить</button>
+    <button class="btn outline danger" onclick={clearAll}>Очистить</button>
   </div>
   {#if dishes.length}
     <div class="ref-more" style="margin-top:12px">Из рецептов:
@@ -57,7 +60,7 @@
   {/if}
 {:else}
   <div class="card empty-shop">
-    <p>Список пуст. Откройте рецепт в разделе «Популярные блюда», выберите число порций и нажмите «В список покупок».</p>
+    <p>Выберите блюдо, укажите число порций и перенесите все ингредиенты в список одним нажатием.</p>
     <button class="btn outline" onclick={() => navigate('catalog', 'I')}>К блюдам</button>
   </div>
 {/if}

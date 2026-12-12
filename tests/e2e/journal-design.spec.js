@@ -20,3 +20,38 @@ test('узкий экран и тёмная тема — быстрые дейс
   await page.getByRole('button', { name: 'Расчёт порций' }).click();
   await expect(page.locator('#calcBase')).toBeVisible();
 });
+
+test('поиск продуктов не сбрасывает выбранные ингредиенты', async ({ page }) => {
+  await open(page);
+  await page.locator('.shortcuts button').first().click();
+  const search = page.getByRole('searchbox', { name: 'Найти продукт' });
+  await search.fill('КАРТОФ');
+  await page.getByRole('button', { name: 'Картофель', exact: true }).click();
+  await search.fill('несуществующий продукт');
+  await expect(page.getByText('Такого продукта нет в списке.')).toBeVisible();
+  await page.getByText('Сбросить поиск').click();
+  await expect(page.locator('.chips .active')).toHaveText('Картофель');
+});
+
+test('переход к дню недели и прогресс покупок', async ({ page }) => {
+  await open(page);
+  await page.getByText('Меню на неделю', { exact: true }).click();
+  await page.locator('.week button').last().click();
+  await expect(page.locator('#day-sun')).toBeFocused();
+  await page.locator('.cart-btn').click();
+  await page.locator('.shop-add input').fill('Молоко');
+  await page.locator('.shop-add button').click();
+  await expect(page.locator('.shop-progress')).toHaveJSProperty('value', 0);
+  await page.locator('.shop-list input').check();
+  await expect(page.locator('.shop-progress')).toHaveJSProperty('value', 1);
+});
+
+test('на узком экране видны все пять разделов лаборатории', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await open(page, { theme: 'dark', fontScale: 1.4 });
+  await nav(page, 'tools');
+  await expect(page.locator('.lab-switch .pill')).toHaveCount(5);
+  for (const item of await page.locator('.lab-switch .pill').all()) {
+    await expect(item).toBeInViewport({ ratio: 1 });
+  }
+});

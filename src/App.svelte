@@ -47,7 +47,7 @@
 <main id="app-Main">
   <UpdateBanner />
   {#key state.tab + (state.tab === 'article' || state.tab === 'myrecipe' ? state.currentArticleId : '') + (state.tab === 'myedit' ? state.editRecipeId : '')}
-  <div class="screen-in">
+  <div class="screen-in" data-screen={state.tab}>
   {#if state.tab === 'home'}<Home />
   {:else if state.tab === 'catalog'}<Catalog />
   {:else if state.tab === 'article'}<Article />

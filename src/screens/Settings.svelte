@@ -26,6 +26,8 @@
   function favKey(e, id) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('article', id); } }
 </script>
 
+<h1 class="screen-title">Настройки</h1>
+
 <div class="card">
   <h3 style="margin:0 0 10px 0;">★ Избранные статьи ({favArts.length})</h3>
   {#each favArts as a (a.id)}
@@ -46,14 +48,14 @@
   </div>
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <span>Размер шрифта</span>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-      {#each SCALES as [v, t]}<button class="btn {app.fontScale === v ? '' : 'outline'}" onclick={() => setFontScale(v)}>{t}</button>{/each}
+    <div class="scale-options">
+      {#each SCALES as [v, t]}<button class="btn {app.fontScale === v ? '' : 'outline'}" aria-pressed={app.fontScale === v} onclick={() => setFontScale(v)}>{t}</button>{/each}
     </div>
   </div>
 </div>
 
 <div class="card">
-  <h3 style="margin:0 0 10px 0;">Локальные данные (100% Офлайн)</h3>
+  <h3 style="margin:0 0 10px 0;">Резервная копия</h3>
   <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0;">
     Все ваши заметки в журнале, прочитанные статьи и избранное хранятся исключительно в памяти вашего смартфона.
   </p>
@@ -62,7 +64,7 @@
     <button class="btn outline" onclick={downloadBackup}>{isNative ? 'Сохранить файл' : 'Скачать файл'}</button>
     <button class="btn outline" onclick={() => fileInput.click()}>Импорт из файла</button>
     <button class="btn outline" onclick={() => importBackup(area)}>Импорт из поля</button>
-    <button class="btn outline" onclick={resetProgress}>Сбросить прогресс чтения</button>
+    <button class="btn outline danger" onclick={resetProgress}>Сбросить прогресс чтения</button>
   </div>
   <input bind:this={fileInput} type="file" accept=".json,application/json,text/plain" hidden onchange={e => importBackupFile(e.currentTarget, area)}>
   <textarea bind:this={area} id="backupArea" class="field" rows="3" style="margin-top:10px;" maxlength="1000000" aria-label="Резервная копия JSON" placeholder="Здесь появится резервная копия. Для импорта вставьте сюда JSON и нажмите «Импорт из поля»"></textarea>

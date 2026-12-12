@@ -42,14 +42,14 @@
 
 <svelte:window onkeydown={key} />
 
-<div class="cook" ontouchstart={ts} ontouchend={te}>
+<div class="cook" role="region" aria-label="Приготовление" ontouchstart={ts} ontouchend={te}>
   <div class="cook-top">
     <button class="btn outline" onclick={() => history.back()}>✕ Закрыть</button>
     <span class="cook-awake">{awake ? 'Экран не погаснет' : ''}</span>
     <button class="btn outline font-btn" onclick={() => toast('Размер текста: ' + cycleFontScale())} aria-label="Размер текста">Аа</button>
   </div>
   <h1 class="cook-title">{name}</h1>
-  <div class="cook-dots" aria-hidden="true">{#each pages as _, k}<span class:on={k === i}></span>{/each}</div>
+  <div class="cook-dots" aria-hidden="true">{#each pages as _, k}<span class:on={k === i} class:past={k < i}></span>{/each}</div>
 
   {#key i}
   <section class="cook-page {dir > 0 ? 'step-next' : 'step-prev'}" aria-live="polite">

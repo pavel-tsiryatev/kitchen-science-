@@ -8,6 +8,11 @@
   import { staleFavorites, fmtDate } from '../cooked.js';
 
   const find = findDish;
+  function showDay(id) {
+    const day = document.getElementById('day-' + id);
+    day?.focus({ preventScroll: true });
+    day?.scrollIntoView({ block: 'start' });
+  }
 
   const DISHES = $derived(allDishes());
   const name = id => (findDish(id)?.title || '').split(':')[0];
@@ -36,6 +41,12 @@
 <h1 class="screen-title">Меню на неделю</h1>
 <p class="sub">{total ? `${total} ${dishWord(total)} в меню. Соберите из них список покупок одной кнопкой.` : 'Добавляйте блюда в дни недели здесь или кнопкой «В меню» в рецепте.'}</p>
 
+<nav class="week" aria-label="Дни недели">
+  {#each DAYS as [d, short, full]}
+    <button class:planned={app.menu[d]?.length} aria-label="{full}, блюд {app.menu[d]?.length || 0}"
+      onclick={() => showDay(d)}>{short}</button>
+  {/each}
+</nav>
 {#if stale.length}
   <section class="card menu-stale">
     <p>Давно не готовили — то, что понравилось:</p>
@@ -45,7 +56,7 @@
 
 {#each DAYS as [d, short, full] (d)}
   {@const dk = dayKcal(app.menu[d], find)}
-  <section class="card menu-day">
+  <section class="card menu-day" tabindex="-1" id="day-{d}" class:planned={app.menu[d]?.length}>
     <div class="menu-head"><h3>{full}{#if dk.kcal}<small class="menu-kcal">≈ {dk.kcal} ккал на человека{dk.unknown ? " (без учёта блюд, где расчёта нет)" : ""}</small>{/if}</h3><button class="link" onclick={() => { pickFor = pickFor === d ? null : d; q = ''; }}>{pickFor === d ? 'Закрыть' : '+ Блюдо'}</button></div>
     {#each app.menu[d] || [] as x, k (x.id)}
       <div class="menu-item">
@@ -57,8 +68,6 @@
           <button class="icon-btn sm ghost" onclick={() => remove(d, k)} aria-label="Убрать {name(x.id)} из меню">✕</button>
         </div>
       </div>
-    {:else}
-      {#if pickFor !== d}<p class="menu-empty">Пока ничего</p>{/if}
     {/each}
     {#if pickFor === d}
       <div class="menu-pick">
@@ -74,6 +83,6 @@
 {#if total}
   <div class="shop-actions">
     <button class="btn" onclick={toShopping}>Собрать список покупок</button>
-    <button class="btn outline" onclick={clearAll}>Очистить меню</button>
+    <button class="btn outline danger" onclick={clearAll}>Очистить меню</button>
   </div>
 {/if}
